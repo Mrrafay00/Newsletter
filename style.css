@@ -1,0 +1,483 @@
+/* --- Global Variables & Base Styles --- */
+:root {
+    --primary-color: #28a745; /* A vibrant green for primary actions/highlights */
+    --accent-color: #6c757d;  /* A medium gray for subtle accents */
+    --text-dark: #e0e0e0;    /* Light gray for main text on dark background */
+    --text-light: #cccccc;   /* Lighter gray for secondary text on dark background */
+    --background-dark: #1a1a1a; /* Dark almost-black for overall background */
+    --card-background: #2b2b2b; /* Slightly lighter dark for card backgrounds */
+    --border-color: #444444; /* Darker gray for borders on dark background */
+    --shadow-light: rgba(0, 0, 0, 0.2); /* Adjusted shadows for dark background */
+    --shadow-medium: rgba(0, 0, 0, 0.3); /* Adjusted shadows for dark background */
+    --success-green: #28a745; /* Keep green for success messages */
+    --error-red: #dc3545;     /* Keep red for error messages */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark); /* Main text color updated */
+    background-color: var(--background-dark); /* Overall background color updated to black */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Full viewport height */
+    padding: 20px;
+}
+
+/* --- Newsletter Container --- */
+.newsletter-container {
+    background-color: var(--card-background); /* Card background updated to a dark gray */
+    border-radius: 15px;
+    box-shadow: 0 10px 30px var(--shadow-medium);
+    max-width: 1000px;
+    width: 100%;
+    overflow: hidden; /* Ensures border-radius applies to children */
+    display: grid; /* Use Grid for main layout */
+    grid-template-columns: 1fr 1fr; /* Two columns for desktop */
+    align-items: center; /* Vertically align content */
+}
+
+/* --- Header Section (using semantic <header> tag) --- */
+.newsletter-header {
+    text-align: center;
+    padding: 40px 20px 0; /* Padding only at top and sides */
+    grid-column: 1 / -1; /* Span across both columns on desktop */
+}
+
+.newsletter-header h1 {
+    font-size: 2.8em;
+    color: var(--primary-color); /* Green for main title remains */
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.newsletter-header p {
+    font-size: 1.2em;
+    color: var(--text-light); /* Subtitle text color updated */
+    margin-bottom: 40px;
+}
+
+/* --- Signup Section (Grid Child) --- */
+.signup-section {
+    display: contents; /* Allows children to participate in the grid directly */
+}
+
+.signup-illustration {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.signup-illustration img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px; /* Slight round on image */
+    /* Update placeholder image to fit dark background */
+    content: url('Newsletter.jpeg');
+}
+
+.signup-form-content {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center content vertically in its grid cell */
+}
+
+/* --- Newsletter Form --- */
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Space between form groups */
+    margin-bottom: 25px;
+}
+
+.form-group {
+    position: relative; /* For error message positioning */
+}
+
+.form-group label {
+    display: block;
+    font-size: 1em;
+    color: var(--text-dark); /* Label text color updated */
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"] {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid var(--border-color); /* Border color updated */
+    border-radius: 25px; /* Rounded input fields */
+    font-size: 1em;
+    color: var(--text-dark); /* Input text color updated */
+    background-color: #3b3b3b; /* Input field background color */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus {
+    border-color: var(--primary-color); /* Green focus border */
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.2); /* Green focus shadow */
+    outline: none;
+}
+
+/* Error Message Styling */
+.error-message {
+    color: var(--error-red);
+    font-size: 0.85em;
+    margin-top: 5px;
+    padding-left: 10px; /* Indent error message slightly */
+    display: none; /* Hidden by default */
+}
+
+.form-group input.error {
+    border-color: var(--error-red);
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.2);
+}
+
+/* Subscribe Button */
+.subscribe-btn {
+    background-color: var(--primary-color); /* Green button */
+    color: #fff;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 25px; /* Rounded button */
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px var(--shadow-light);
+}
+
+.subscribe-btn:hover:not(:disabled) {
+    background-color: #218838; /* Darker green on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px var(--shadow-medium);
+}
+
+.subscribe-btn:disabled {
+    background-color: var(--accent-color); /* Gray out when disabled */
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Success Message Styling */
+.success-message {
+    background-color: rgba(40, 167, 69, 0.1); /* Light green background */
+    color: var(--success-green);
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-weight: 500;
+    text-align: center;
+    border: 1px solid var(--success-green);
+    display: none; /* Hidden by default, shown by JS */
+    opacity: 0; /* For animation */
+    transition: opacity 0.5s ease-in-out;
+}
+
+.success-message.show {
+    opacity: 1;
+}
+
+/* Privacy Note */
+.privacy-note {
+    font-size: 0.9em;
+    color: var(--text-light); /* Privacy note text color updated */
+    text-align: center;
+}
+
+/* --- Media Queries for Responsiveness --- */
+
+/* Tablets (Portrait) and smaller desktops */
+@media (max-width: 992px) {
+    .newsletter-container {
+        grid-template-columns: 1fr; /* Stack columns on tablets */
+        max-width: 700px; /* Constrain width for a better look */
+    }
+
+    .newsletter-header {
+        padding: 30px 20px 0;
+    }
+
+    .newsletter-header h1 {
+        font-size: 2.5em;
+    }
+
+    .newsletter-header p {
+        font-size: 1.1em;
+        margin-bottom: 30px;
+    }
+
+    .signup-illustration {
+        order: -1; /* Move illustration above form on stacked layout */
+        padding-bottom: 0; /* Remove bottom padding here */
+        padding-top: 20px;
+    }
+
+    .signup-illustration img {
+        max-width: 80%; /* Make illustration a bit smaller on top */
+    }
+
+    .signup-form-content {
+        padding: 30px;
+        padding-top: 20px; /* Less padding if image is above */
+    }
+}
+
+/* Mobile Devices (Smartphones) */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .newsletter-container {
+        border-radius: 10px;
+        box-shadow: 0 5px 20px var(--shadow-light);
+    }
+
+    .newsletter-header {
+        padding: 25px 15px 0;
+    }
+
+    .newsletter-header h1 {
+        font-size: 2em; /* Smaller title for mobile */
+    }
+
+    .newsletter-header p {
+        font-size: 1em;
+        margin-bottom: 25px;
+    }
+
+    .signup-illustration {
+        padding: 15px;
+    }
+
+    .signup-illustration img {
+        max-width: 90%; /* Adjust size for smaller screens */
+    }
+
+    .signup-form-content {
+        padding: 25px 20px; /* Smaller padding around form */
+    }
+
+    .newsletter-form {
+        gap: 15px; /* Smaller gap between fields */
+        margin-bottom: 20px;
+    }
+
+    .form-group input {
+        padding: 12px 18px; /* Smaller input padding */
+        font-size: 0.95em;
+    }
+
+    .subscribe-btn {
+        padding: 12px 25px; /* Smaller button padding */
+        font-size: 1em;
+    }
+
+    .privacy-note {
+        font-size: 0.8em;
+    }
+
+    .success-message {
+        padding: 12px;
+        font-size: 0.9em;
+    }
+}
+
+/* Extra small phones */
+@media (max-width: 480px) {
+    .newsletter-header h1 {
+        font-size: 1.8em;
+    }
+
+    .newsletter-header p {
+        font-size: 0.9em;
+    }
+
+    .signup-form-content {
+        padding: 20px 15px;
+    }
+
+    .form-group input {
+        font-size: 0.9em;
+    }
+
+    .subscribe-btn {
+        font-size: 0.95em;
+    }
+}
+/* --- Media Queries for Responsiveness --- */
+
+/* 1. Base Styles (Desktop & Larger Laptops):
+ * Styles defined outside any media query block will apply to the largest screens
+ * by default (e.g., desktops, large laptops) and serve as the base for smaller screens.
+ * You've already defined these in your primary style.css.
+ */
+
+/* 2. Laptops & Medium Desktops (e.g., up to 1200px wide) */
+@media (max-width: 1200px) {
+    /* Example: You might adjust max-widths of containers here if needed,
+     * or slightly reduce font sizes for a more compact look on smaller laptops. */
+    /* .newsletter-container {
+        max-width: 900px;
+    }
+    .newsletter-header h1 {
+        font-size: 2.6em;
+    } */
+}
+
+/* 3. Tablets (Portrait & Landscape) and Larger Phones (Landscape):
+ * Targets screens from 769px up to 992px.
+ * This is often where two-column layouts might transition to a single column or
+ * elements begin to scale down more noticeably.
+ */
+@media (max-width: 992px) {
+    .newsletter-container {
+        grid-template-columns: 1fr; /* Stacks columns into a single column */
+        max-width: 700px; /* Constrain overall width for better tablet appearance */
+    }
+
+    .newsletter-header {
+        padding: 30px 20px 0; /* Adjust header padding */
+    }
+
+    .newsletter-header h1 {
+        font-size: 2.5em; /* Slightly smaller title */
+    }
+
+    .newsletter-header p {
+        font-size: 1.1em;
+        margin-bottom: 30px;
+    }
+
+    .signup-illustration {
+        order: -1; /* Moves the illustration above the form content */
+        padding-bottom: 0; /* Adjust padding if illustration is now at the top */
+        padding-top: 20px;
+    }
+
+    .signup-illustration img {
+        max-width: 80%; /* Makes the illustration a bit smaller */
+    }
+
+    .signup-form-content {
+        padding: 30px;
+        padding-top: 20px; /* Adjust form content padding */
+    }
+}
+
+/* 4. Mobile Devices (Smartphones - Landscape & Portrait, Small Tablets):
+ * Targets screens from 481px up to 768px.
+ * Further optimizations for common phone and small tablet sizes.
+ */
+@media (max-width: 768px) {
+    body {
+        padding: 15px; /* Reduce overall body padding */
+    }
+
+    .newsletter-container {
+        border-radius: 10px; /* Slightly less rounded corners */
+        box-shadow: 0 5px 20px var(--shadow-light); /* Lighter shadow */
+    }
+
+    .newsletter-header {
+        padding: 25px 15px 0;
+    }
+
+    .newsletter-header h1 {
+        font-size: 2em; /* Significantly smaller title for mobile */
+    }
+
+    .newsletter-header p {
+        font-size: 1em;
+        margin-bottom: 25px;
+    }
+
+    .signup-illustration {
+        padding: 15px;
+    }
+
+    .signup-illustration img {
+        max-width: 90%; /* Adjust size for smaller screens */
+    }
+
+    .signup-form-content {
+        padding: 25px 20px; /* Smaller padding around the form */
+    }
+
+    .newsletter-form {
+        gap: 15px; /* Smaller gap between form fields */
+        margin-bottom: 20px;
+    }
+
+    .form-group input {
+        padding: 12px 18px; /* Smaller input padding */
+        font-size: 0.95em;
+    }
+
+    .subscribe-btn {
+        padding: 12px 25px; /* Smaller button padding */
+        font-size: 1em;
+    }
+
+    .privacy-note {
+        font-size: 0.8em;
+    }
+
+    .success-message {
+        padding: 12px;
+        font-size: 0.9em;
+    }
+}
+
+/* 5. Smaller Smartphones (Portrait):
+ * Targets screens up to 480px, optimizing for the smallest phone displays.
+ */
+@media (max-width: 480px) {
+    .newsletter-header h1 {
+        font-size: 1.8em; /* Even smaller title for very small screens */
+    }
+
+    .newsletter-header p {
+        font-size: 0.9em;
+    }
+
+    .signup-form-content {
+        padding: 20px 15px;
+    }
+
+    .form-group input {
+        font-size: 0.9em;
+    }
+
+    .subscribe-btn {
+        font-size: 0.95em;
+    }
+}
+
+/* Optional: Landscape for Small Phones (e.g., 600px wide in landscape orientation)
+ * You might use this if specific layout issues arise when a small phone is rotated.
+ */
+@media (max-width: 600px) and (orientation: landscape) {
+    /* Adjustments for small phones in landscape if necessary */
+    /* E.g., reduce font sizes further or adjust container heights */
+    /* .newsletter-header h1 {
+        font-size: 2em;
+    }
+    body {
+        padding: 10px;
+    } */
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscribe to Our Newsletter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="newsletter-container">
+        <header class="newsletter-header">
+            <h1>Subscribe to Our Newsletter</h1>
+            <p>Get internship updates, career tips & tech insights</p>
+        </header>
+
+        <section class="signup-section">
+            <div class="signup-illustration">
+                <img src="Newsletter.jpeg" alt="Newsletter subscription illustration">
+            </div>
+            <div class="signup-form-content">
+                <form id="newsletterForm" class="newsletter-form">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="John Doe" required>
+                        <div class="error-message" id="fullNameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailAddress">Email Address</label>
+                        <input type="email" id="emailAddress" name="emailAddress" placeholder="john.doe@example.com" required>
+                        <div class="error-message" id="emailAddressError"></div>
+                    </div>
+
+                    <button type="submit" class="subscribe-btn" id="subscribeBtn">Subscribe</button>
+                    <div class="success-message" id="successMessage"></div>
+                </form>
+                <p class="privacy-note">We respect your privacy. No spam ever.</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
